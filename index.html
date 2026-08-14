@@ -3,339 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AnimeStream - Hub</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Anitoday</title>
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-color: #0f1015;
-            --surface-color: #1a1c23;
-            --accent-color: #e50914;
-            --text-main: #ffffff;
-            --text-muted: #9ca3af;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Outfit', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 5%;
-            background-color: rgba(15, 16, 21, 0.9);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--accent-color);
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            color: var(--text-main);
-        }
-
-        .search-bar {
-            display: flex;
-            align-items: center;
-            background: var(--surface-color);
-            padding: 8px 16px;
-            border-radius: 30px;
-            width: 300px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .search-bar input {
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            outline: none;
-            width: 100%;
-            margin-left: 10px;
-        }
-
-        .hero {
-            position: relative;
-            height: 450px;
-            margin: 20px 5%;
-            border-radius: 16px;
-            overflow: hidden;
-            display: flex;
-            align-items: flex-end;
-            padding: 40px;
-            background-size: cover;
-            background-position: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(0deg, var(--bg-color) 0%, rgba(15,16,21,0.4) 60%, transparent 100%);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 600px;
-        }
-
-        .hero-title {
-            font-size: 38px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .hero-desc {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .btn-watch {
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 12px 28px;
-            font-weight: 600;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: opacity 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-watch:hover {
-            opacity: 0.9;
-        }
-
-        .container {
-            padding: 20px 5%;
-        }
-
-        .categories {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 30px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-        }
-
-        .cat-btn {
-            background: var(--surface-color);
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 8px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.3s ease;
-        }
-
-        .cat-btn.active, .cat-btn:hover {
-            background: var(--accent-color);
-            color: white;
-            border-color: var(--accent-color);
-        }
-
-        .section-title {
-            font-size: 22px;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-
-        .anime-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 20px;
-        }
-
-        .anime-card {
-            background: var(--surface-color);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-            cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .anime-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .anime-poster {
-            height: 250px;
-            width: 100%;
-            object-fit: cover;
-        }
-
-        .anime-info {
-            padding: 12px;
-        }
-
-        .anime-name {
-            font-size: 15px;
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-bottom: 4px;
-        }
-
-        .anime-meta {
-            font-size: 12px;
-            color: var(--text-muted);
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .loading {
-            text-align: center;
-            grid-column: 1 / -1;
-            padding: 40px;
-            color: var(--text-muted);
-        }
-    </style>
 </head>
 <body>
-
-    <header>
-        <div class="logo">ANIME<span>STREAM</span></div>
-        <div class="search-bar">
-            <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
-            <input type="text" id="searchInput" placeholder="Search anime...">
+    <!-- Top Navigation -->
+    <header class="navbar">
+        <div class="nav-left">
+            <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+            <div class="logo">ANITODAY</div>
+        </div>
+        <div class="nav-right">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search" placeholder="Search...">
+            </div>
+            <button class="lang-btn">EN</button>
+            <button class="icon-btn"><i class="fa-regular fa-bookmark"></i></button>
+            <button class="icon-btn"><i class="fa-solid fa-arrow-right-to-bracket"></i></button>
         </div>
     </header>
 
-    <div class="hero" id="heroBanner" style="background-image: url('');">
+    <!-- Hero Banner Section (Like Yenime) -->
+    <section class="hero" id="hero-section">
+        <div class="hero-backdrop" id="hero-backdrop"></div>
+        <div class="hero-gradient"></div>
         <div class="hero-content">
-            <h1 class="hero-title" id="heroTitle">Loading Featured...</h1>
-            <p class="hero-desc" id="heroDesc">Please wait while we fetch the latest seasonal assets automatically via API.</p>
-            <button class="btn-watch"><i class="fa-solid fa-play"></i> Watch Now</button>
+            <h1 id="hero-title">Loading Featured Anime...</h1>
+            <div class="hero-tags" id="hero-tags">
+                <span class="tag">TV Show</span>
+                <span class="tag">HD</span>
+            </div>
+            <p id="hero-desc">Please wait while the featured content loads...</p>
+            <div class="hero-buttons">
+                <a href="#" id="hero-watch-btn" class="btn-primary"><i class="fa-solid fa-play"></i> Watch Now</a>
+                <button class="btn-secondary"><i class="fa-solid fa-circle-info"></i> Info</button>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <div class="container">
-        <div class="categories" id="categoryContainer">
-            <button class="cat-btn active" data-genre="">All</button>
-            <button class="cat-btn" data-genre="1">Action</button>
-            <button class="cat-btn" data-genre="22">Romance</button>
-            <button class="cat-btn" data-genre="4">Comedy</button>
-            <button class="cat-btn" data-genre="8">Drama</button>
-            <button class="cat-btn" data-genre="10">Fantasy</button>
+    <!-- Anime List Sections -->
+    <main class="main-content">
+        <h2 class="section-title">Trending Anime</h2>
+        <div class="anime-grid" id="anime-container">
+            <!-- Dynamic cards loaded via JS -->
         </div>
+    </main>
 
-        <h2 class="section-title">Trending Now</h2>
-        <div class="anime-grid" id="animeGrid">
-            <div class="loading"><i class="fa-solid fa-spinner fa-spin fa-2x"></i></div>
-        </div>
-    </div>
-
-    <script>
-        const API_BASE = 'https://api.jikan.moe/v4';
-
-        async function fetchInitialData() {
-            try {
-                // Fetch Hero Data (Top Anime)
-                const heroRes = await fetch(`${API_BASE}/top/anime?limit=1`);
-                const heroData = await heroRes.json();
-                if (heroData.data && heroData.data.length > 0) {
-                    const topAnime = heroData.data[0];
-                    document.getElementById('heroBanner').style.backgroundImage = `url('${topAnime.images.jpg.large_image_url}')`;
-                    document.getElementById('heroTitle').innerText = topAnime.title;
-                    document.getElementById('heroDesc').innerText = topAnime.synopsis || 'No description available.';
-                }
-
-                // Fetch Grid Data
-                fetchAnimes();
-            } catch (error) {
-                console.error('Error fetching data:', error);
-                document.getElementById('animeGrid').innerHTML = '<div class="loading">Failed to load content. Please check your connection.</div>';
-            }
-        }
-
-        async function fetchAnimes(genreId = '', query = '') {
-            const grid = document.getElementById('animeGrid');
-            grid.innerHTML = '<div class="loading"><i class="fa-solid fa-spinner fa-spin fa-2x"></i></div>';
-            
-            let url = `${API_BASE}/anime?sfw=true&limit=20`;
-            if (genreId) url += `&genres=${genreId}`;
-            if (query) url += `&q=${encodeURIComponent(query)}`;
-
-            try {
-                const res = await fetch(url);
-                const data = await res.json();
-                
-                grid.innerHTML = '';
-                if (data.data && data.data.length > 0) {
-                    data.data.forEach(anime => {
-                        const card = document.createElement('div');
-                        card.className = 'anime-card';
-                        card.innerHTML = `
-                            <img class="anime-poster" src="${anime.images.jpg.image_url}" alt="${anime.title}">
-                            <div class="anime-info">
-                                <div class="anime-name" title="${anime.title}">${anime.title}</div>
-                                <div class="anime-meta">
-                                    <span>${anime.type || 'TV'}</span>
-                                    <span><i class="fa-solid fa-star" style="color: #f59e0b;"></i> ${anime.score || 'N/A'}</span>
-                                </div>
-                            </div>
-                        `;
-                        grid.appendChild(card);
-                    });
-                } else {
-                    grid.innerHTML = '<div class="loading">No anime found.</div>';
-                }
-            } catch (err) {
-                grid.innerHTML = '<div class="loading">Error loading grid items.</div>';
-            }
-        }
-
-        // Category Filtering Logic
-        document.querySelectorAll('.cat-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-                const genreId = e.target.getAttribute('data-genre');
-                fetchAnimes(genreId);
-            });
-        });
-
-        // Search Input Functionality
-        let searchTimeout;
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            clearTimeout(searchTimeout);
-            const query = e.target.value.trim();
-            searchTimeout = setTimeout(() => {
-                fetchAnimes('', query);
-            }, 500);
-        });
-
-        // Initialize script execution on load
-        fetchInitialData();
-    </script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
