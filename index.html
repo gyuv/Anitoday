@@ -3,17 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anime Streamer</title>
+    <title>Anitoday - Watch Anime Online</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <h1>AnimeExplorer</h1>
-        <input type="text" id="search" placeholder="Search anime...">
+    <header class="navbar">
+        <div class="logo">Anitoday</div>
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search anime...">
+        </div>
     </header>
-    <main class="anime-grid" id="anime-container">
-        <!-- Dynamic content will load here -->
+    
+    <main class="container">
+        <h2>Trending Anime</h2>
+        <div class="anime-grid" id="anime-container">
+            <!-- Dynamic cards load here -->
+        </div>
     </main>
+
     <script src="js/api.js"></script>
     <script src="js/app.js"></script>
 </body>
