@@ -1,356 +1,219 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 :root {
-    --bg-color: #0d0d0d;
-    --card-bg: #161616;
-    --text-primary: #ffffff;
-    --text-secondary: #999999;
-    --accent: #e50914;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-main: #ffffff;
+    --text-muted: #aaaaaa;
+    --accent-color: #007bff; /* Yenime uses a similar blue */
+    --hero-overlay: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
 }
 
 body {
     background-color: var(--bg-color);
-    color: var(--text-primary);
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
 }
 
-/* Navbar Style (Yenime Exact Match) */
+/* Navbar */
 .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 70px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 0 40px;
-    background: rgba(13, 13, 13, 0.85);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-}
-
-.nav-left {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.menu-btn, .icon-btn, .lang-btn {
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    font-size: 18px;
-    cursor: pointer;
+    padding: 15px 20px;
+    background: rgba(18, 18, 18, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #333;
 }
 
 .logo {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: #fff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
 }
 
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.search-container {
-    position: relative;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 30px;
-    display: flex;
-    align-items: center;
-    padding: 6px 16px;
-    width: 280px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.search-icon {
-    color: var(--text-secondary);
-    margin-right: 10px;
-    font-size: 14px;
-}
-
-.search-container input {
-    background: transparent;
-    border: none;
-    color: #fff;
-    outline: none;
-    width: 100%;
-    font-size: 14px;
-}
-
-.lang-btn {
-    background: rgba(255, 255, 255, 0.1);
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-/* Hero Section (Yenime Style Banner) */
+/* Hero Section */
 .hero {
     position: relative;
-    height: 75vh;
+    height: 400px;
     width: 100%;
-    display: flex;
-    align-items: flex-end;
-    padding: 60px 40px;
+    overflow: hidden;
 }
 
 .hero-backdrop {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
-    background-size: cover;
-    background-position: center;
-    z-index: 1;
+    object-fit: cover;
 }
 
 .hero-gradient {
     position: absolute;
-    top: 0;
+    bottom: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(0deg, #0d0d0d 0%, rgba(13,13,13,0.6) 50%, rgba(13,13,13,0.2) 100%);
-    z-index: 2;
+    background: var(--hero-overlay);
 }
 
 .hero-content {
-    position: relative;
-    z-index: 3;
-    max-width: 650px;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 2;
+    max-width: 600px;
 }
 
 .hero-content h1 {
-    font-size: 42px;
-    font-weight: 700;
-    margin-bottom: 15px;
-    line-height: 1.2;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
 }
 
-.hero-tags {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.tag {
-    background: rgba(255, 255, 255, 0.2);
-    padding: 4px 10px;
+.hero-tags .tag {
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
     border-radius: 4px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.hero-content p {
-    color: var(--text-secondary);
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 25px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 15px;
-}
-
-.btn-primary, .btn-secondary {
-    padding: 12px 24px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    text-decoration: none;
-    border: none;
+    font-size: 0.8rem;
+    margin-right: 5px;
 }
 
 .btn-primary {
-    background: #fff;
-    color: #000;
+    background: var(--accent-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.btn-primary:hover {
-    background: #e0e0e0;
+/* Genre Bar */
+.genre-bar {
+    display: flex;
+    gap: 10px;
+    padding: 15px 20px;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-bottom: 1px solid #333;
 }
 
-.btn-secondary {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
+.genre-btn, .genre-active {
+    background: var(--card-bg);
+    border: 1px solid #444;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.9rem;
 }
 
-.btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.3);
+.genre-active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
 }
 
 /* Main Grid */
 .main-content {
-    padding: 40px;
+    padding: 20px;
 }
 
-.section-title {
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 20px;
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 300px; /* Grid takes 1fr, Sidebar takes fixed width */
+    gap: 30px;
 }
 
 .anime-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 20px;
 }
 
+/* Anime Card Styling */
 .anime-card {
     background: var(--card-bg);
     border-radius: 8px;
     overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    display: block;
+    position: relative;
+    transition: transform 0.2s;
+    cursor: pointer;
 }
 
 .anime-card:hover {
-    transform: scale(1.03);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    transform: scale(1.05);
+    z-index: 10;
 }
 
 .anime-card img {
     width: 100%;
-    height: 280px;
+    aspect-ratio: 2/3;
     object-fit: cover;
 }
 
-.anime-card h3 {
-    padding: 12px;
-    font-size: 14px;
-    font-weight: 500;
+.ep-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0,0,0,0.7);
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+}
+
+.card-title {
+    padding: 10px;
+    font-size: 0.9rem;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-/* Watch Page Layout */
-.watch-body {
-    padding-top: 70px;
+/* Sidebar */
+.sidebar {
+    display: block;
 }
 
-.watch-layout {
-    display: grid;
-    grid-template-columns: 3fr 1fr;
-    gap: 30px;
-    padding: 40px;
-}
-
-.video-container {
-    width: 100%;
-    aspect-ratio: 16/9;
-    background: #000;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-}
-
-.video-container iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-.watch-details {
-    margin-top: 20px;
-}
-
-.watch-details h1 {
-    font-size: 28px;
-    margin-bottom: 10px;
-}
-
-.watch-meta {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 15px;
-    color: var(--text-secondary);
-    font-size: 14px;
-}
-
-.watch-details p {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    font-size: 15px;
-}
-
-.episodes-column {
+.sidebar-widget {
     background: var(--card-bg);
-    border-radius: 12px;
-    padding: 20px;
-    height: fit-content;
-    max-height: 700px;
-    overflow-y: auto;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
 
-.episodes-column h3 {
-    font-size: 16px;
-    margin-bottom: 15px;
-    border-bottom: 1px solid #222;
-    padding-bottom: 10px;
+.trending-list {
+    list-style: none;
+    padding: 0;
 }
 
-.episodes-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-}
-
-.episode-btn {
-    background: #222;
-    border: 1px solid #333;
-    color: #fff;
-    padding: 10px 0;
-    text-align: center;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 500;
-    transition: background 0.2s, border-color 0.2s;
-}
-
-.episode-btn:hover, .episode-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-}
-
-.back-home {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 500;
+.trending-list li {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    gap: 10px;
+    margin-bottom: 15px;
 }
 
-@media(max-width: 900px) {
-    .watch-layout {
+.trending-list img {
+    width: 40px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .content-wrapper {
         grid-template-columns: 1fr;
+    }
+    .sidebar {
+        display: none; /* Hide sidebar on mobile like Yenime */
+    }
+    .hero {
+        height: 300px;
+    }
+    .hero-content h1 {
+        font-size: 1.5rem;
     }
 }
