@@ -3,21 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anitoday - Watch Anime Online</title>
+    <title>Anitoday</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <!-- Top Navigation -->
     <header class="navbar">
-        <div class="logo">Anitoday</div>
-        <div class="search-box">
-            <input type="text" id="search" placeholder="Search anime...">
+        <div class="nav-left">
+            <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+            <div class="logo">ANITODAY</div>
+        </div>
+        <div class="nav-right">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search" placeholder="Search...">
+            </div>
+            <button class="lang-btn">EN</button>
+            <button class="icon-btn"><i class="fa-regular fa-bookmark"></i></button>
+            <button class="icon-btn"><i class="fa-solid fa-arrow-right-to-bracket"></i></button>
         </div>
     </header>
-    
-    <main class="container">
-        <h2>Trending Anime</h2>
+
+    <!-- Hero Banner Section (Like Yenime) -->
+    <section class="hero" id="hero-section">
+        <div class="hero-backdrop" id="hero-backdrop"></div>
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+            <h1 id="hero-title">Loading Featured Anime...</h1>
+            <div class="hero-tags" id="hero-tags">
+                <span class="tag">TV Show</span>
+                <span class="tag">HD</span>
+            </div>
+            <p id="hero-desc">Please wait while the featured content loads...</p>
+            <div class="hero-buttons">
+                <a href="#" id="hero-watch-btn" class="btn-primary"><i class="fa-solid fa-play"></i> Watch Now</a>
+                <button class="btn-secondary"><i class="fa-solid fa-circle-info"></i> Info</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anime List Sections -->
+    <main class="main-content">
+        <h2 class="section-title">Trending Anime</h2>
         <div class="anime-grid" id="anime-container">
-            <!-- Dynamic cards load here -->
+            <!-- Dynamic cards loaded via JS -->
         </div>
     </main>
 

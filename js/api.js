@@ -1,9 +1,9 @@
 const API_URL = 'https://graphql.anilist.co';
 
-async function fetchTrendingAnime() {
+async function fetchAnimeData() {
     const query = `
     query {
-        Page(page: 1, perPage: 16) {
+        Page(page: 1, perPage: 20) {
             media(type: ANIME, sort: TRENDING_DESC) {
                 id
                 title {
@@ -11,10 +11,14 @@ async function fetchTrendingAnime() {
                     english
                 }
                 coverImage {
+                    extraLarge
                     large
                 }
+                bannerImage
                 description
                 episodes
+                genres
+                seasonYear
             }
         }
     }`;
@@ -28,15 +32,15 @@ async function fetchTrendingAnime() {
         const data = await response.json();
         return data.data.Page.media;
     } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error("API error:", error);
         return [];
     }
 }
 
-async function searchAnime(searchQuery) {
+async function searchAnimeQuery(searchQuery) {
     const query = `
     query ($search: String) {
-        Page(page: 1, perPage: 16) {
+        Page(page: 1, perPage: 20) {
             media(type: ANIME, search: $search, sort: TRENDING_DESC) {
                 id
                 title {
@@ -46,6 +50,7 @@ async function searchAnime(searchQuery) {
                 coverImage {
                     large
                 }
+                bannerImage
                 description
                 episodes
             }
@@ -61,7 +66,6 @@ async function searchAnime(searchQuery) {
         const data = await response.json();
         return data.data.Page.media;
     } catch (error) {
-        console.error("Error searching data:", error);
         return [];
     }
 }
