@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anitoday</title>
+    <title>Anitoday - Anime Streaming</title>
+    <!-- Your existing styles + Yenime Overrides -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -17,7 +18,7 @@
         <div class="nav-right">
             <div class="search-container">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="search" placeholder="Search...">
+                <input type="text" id="search" placeholder="Search anime...">
             </div>
             <button class="lang-btn">EN</button>
             <button class="icon-btn"><i class="fa-regular fa-bookmark"></i></button>
@@ -25,17 +26,18 @@
         </div>
     </header>
 
-    <!-- Hero Banner Section (Like Yenime) -->
+    <!-- Hero Banner Section (Yenime Style) -->
     <section class="hero" id="hero-section">
         <div class="hero-backdrop" id="hero-backdrop"></div>
         <div class="hero-gradient"></div>
         <div class="hero-content">
-            <h1 id="hero-title">Loading Featured Anime...</h1>
+            <h1 id="hero-title">Solo Leveling</h1>
             <div class="hero-tags" id="hero-tags">
                 <span class="tag">TV Show</span>
+                <span class="tag">Action</span>
                 <span class="tag">HD</span>
             </div>
-            <p id="hero-desc">Please wait while the featured content loads...</p>
+            <p id="hero-desc">In a world where hunters, human warriors who possess magic, must battle deadly monsters to protect the human race...</p>
             <div class="hero-buttons">
                 <a href="#" id="hero-watch-btn" class="btn-primary"><i class="fa-solid fa-play"></i> Watch Now</a>
                 <button class="btn-secondary"><i class="fa-solid fa-circle-info"></i> Info</button>
@@ -43,11 +45,50 @@
         </div>
     </section>
 
-    <!-- Anime List Sections -->
+    <!-- Genre Filter Bar (Yenime Feature) -->
+    <div class="genre-bar">
+        <button class="genre-active">All</button>
+        <button class="genre-btn">Action</button>
+        <button class="genre-btn">Adventure</button>
+        <button class="genre-btn">Comedy</button>
+        <button class="genre-btn">Drama</button>
+        <button class="genre-btn">Fantasy</button>
+        <button class="genre-btn">Horror</button>
+        <button class="genre-btn">Mystery</button>
+        <button class="genre-btn">Romance</button>
+        <button class="genre-btn">Sci-Fi</button>
+    </div>
+
+    <!-- Main Content Grid -->
     <main class="main-content">
-        <h2 class="section-title">Trending Anime</h2>
-        <div class="anime-grid" id="anime-container">
-            <!-- Dynamic cards loaded via JS -->
+        <div class="content-wrapper">
+            <!-- Anime Grid -->
+            <div class="anime-grid" id="anime-container">
+                <!-- Cards injected via JS -->
+            </div>
+            
+            <!-- Sidebar (Yenime Style - Desktop Only) -->
+            <aside class="sidebar">
+                <div class="sidebar-widget">
+                    <h3>Trending Now</h3>
+                    <ul class="trending-list">
+                        <li>
+                            <img src="https://via.placeholder.com/50x70" alt="Anime">
+                            <div class="info">
+                                <h4>Jujutsu Kaisen</h4>
+                                <span>Episode 24</span>
+                            </div>
+                        </li>
+                        <li>
+                            <img src="https://via.placeholder.com/50x70" alt="Anime">
+                            <div class="info">
+                                <h4>Demon Slayer</h4>
+                                <span>Episode 11</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
         </div>
     </main>
 
